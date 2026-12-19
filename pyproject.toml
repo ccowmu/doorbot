@@ -1,0 +1,25 @@
+# Development tools only. The code targets Python 3.7 (ruff target).
+# The Pi uses apt packages:
+# python3-rpi.gpio, python3-requests, python3-paho-mqtt.
+[project]
+name = "doorbot"
+version = "0"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["pytest>=7", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py37"
+include = ["door_events.py", "tests/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
