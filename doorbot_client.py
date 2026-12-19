@@ -10,6 +10,8 @@ import os
 import random
 from datetime import datetime
 
+import door_events
+
 API_KEY = os.getenv("YAKKO_API_KEY", "")
 
 SERVER_URL = "http://yakko.cs.wmich.edu:8878"
@@ -120,6 +122,7 @@ def unlock_door(pwm):
 def main():
     print(f"\nDOORBOT CLIENT - {SERVER_URL}")
     pwm = setup_gpio()
+    events = door_events.start(GPIO)
     consecutive_errors = 0
     
     try:
@@ -133,11 +136,13 @@ def main():
             else:
                 consecutive_errors = 0
                 if status.get('letmein', False):
+                    events.unlock(status)
                     unlock_door(pwm)
             time.sleep(POLL_INTERVAL)
     except KeyboardInterrupt:
         print("Shutdown")
     finally:
+        events.stop()
         pwm.stop()
         GPIO.output(RELAY_PIN, GPIO.LOW)
         GPIO.cleanup()

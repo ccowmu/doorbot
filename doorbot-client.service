@@ -8,6 +8,14 @@ Type=simple
 User=doorbot
 WorkingDirectory=/home/doorbot/doorbot
 EnvironmentFile=-/home/doorbot/doorbot/.env
+# Door sensor and MQTT (see README.md). Set them here or in .env.
+#Environment=DOOR_SENSOR_PIN=7
+#Environment=DOOR_SENSOR_KIND=handle
+#Environment=MQTT_HOST=<home assistant address>
+#Environment=MQTT_PORT=1883
+#Environment=MQTT_USER=doorbot
+# The broker password, from a root-only file:
+#LoadCredential=mqtt-password:/etc/doorbot/mqtt-password
 ExecStart=/usr/bin/python3 /home/doorbot/doorbot/doorbot_client.py
 Restart=always
 RestartSec=10
